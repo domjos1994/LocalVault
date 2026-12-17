@@ -59,19 +59,19 @@ jobs:
           path: app/androidApp/build/reports/lint-results-debug.html
 
   # ios is disabled because of no target
-  ios:
-    name: iOS framework (macOS)
-    runs-on: macos-latest
-    if: ${{ vars.ENABLE_IOS == 'true' }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-java@v6.3.0
-        with:
-          distribution: temurin
-          java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew
-      - run: ./gradlew :app:shared:linkDebugFrameworkIosSimulatorArm64 --stacktrace
+  #ios:
+  #  name: iOS framework (macOS)
+  #  runs-on: macos-latest
+  #  if: ${{ vars.ENABLE_IOS == 'true' }}
+  #  steps:
+  #    - uses: actions/checkout@v7.0.1
+  #    - uses: actions/setup-java@v6.3.0
+  #      with:
+  #        distribution: temurin
+  #        java-version: 21
+  #    - uses: gradle/actions/setup-gradle@v4
+  #    - run: chmod +x gradlew
+  #    - run: ./gradlew :app:shared:linkDebugFrameworkIosSimulatorArm64 --stacktrace
 
   # desktop: linux(deb), macOS(dmg), windows(exe,msi)
   desktop:
