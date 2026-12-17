@@ -26,7 +26,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - run: chmod +x gradlew
       - run: ./gradlew :app:shared:allTests --stacktrace
       - uses: actions/upload-artifact@v7.0.2
@@ -44,7 +44,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - run: chmod +x gradlew
       - run: ./gradlew :app:androidApp:assembleDebug :app:androidApp:lintDebug --stacktrace
       - uses: actions/upload-artifact@v7.0.2
@@ -70,18 +70,20 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - run: chmod +x gradlew
         if: runner.os != 'Windows'
       - run: ./gradlew :app:desktopApp:packageMsi
         shell: bash
+        if: runner.os == 'Windows'
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
+        if: runner.os == 'Windows'
         with:
           name: windows-msi-debug
           path: app/desktopApp/build/compose/binaries/main/msi/*.msi
       - run: ./gradlew :app:desktopApp:packageExe
         shell: bash
+        if: runner.os == 'Windows'
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
@@ -89,8 +91,9 @@ jobs:
           path: app/desktopApp/build/compose/binaries/main/exe/*.exe
       - run: ./gradlew :app:desktopApp:packageDeb
         shell: bash
+        if: runner.os == 'Linux'
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
+        if: runner.os == 'Linux'
         with:
           name: linux-deb-debug
           path: app/desktopApp/build/compose/binaries/main/deb/*.deb
