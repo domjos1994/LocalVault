@@ -20,7 +20,7 @@ compose.desktop {
         mainClass = "de.dojodev.local_vault.MainKt"
 
         nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
+            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Exe)
             packageName = "de.dojodev.local_vault"
             packageVersion = "1.0.0"
         }

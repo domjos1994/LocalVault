@@ -73,5 +73,24 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
         if: runner.os != 'Windows'
-      - run: ./gradlew :app:desktopApp:build --stacktrace
+      - run: ./gradlew :app:desktopApp:packageMsi
         shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-msi-debug
+          path: app/desktopApp/build/compose/binaries/main/msi/*.msi
+      - run: ./gradlew :app:desktopApp:packageExe
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-exe-debug
+          path: app/desktopApp/build/compose/binaries/main/exe/*.exe
+      - run: ./gradlew :app:desktopApp:packageDeb
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-deb-debug
+          path: app/desktopApp/build/compose/binaries/main/deb/*.deb
