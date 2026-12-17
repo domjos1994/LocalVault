@@ -1,35 +1,13 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# LocalVault
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+LocalVault is a private, offline-first app that archives your documents, extracts key data with OCR, and tracks contracts and household finances, all in an encrypted local database.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
-
-### Running the apps
-
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
-
-- Android app: `./gradlew :androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :desktopApp:run`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
-
-### Running tests
-
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- Desktop tests: `./gradlew :shared:jvmTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+LocalVault is a Kotlin Multiplatform app for managing your personal documents and finances completely offline. Store PDFs in a structured archive tree, let on-device OCR pull out contract numbers and key dates, and keep track of income, expenses, contract renewals and price increases. Everything is protected by an encrypted SQLite database with post-quantum-secure cryptography, and your data never leaves your device unless you create a backup.
+ - Document archive: Organize PDFs and scans in a tree structure 
+ - On-device OCR: Extract contract numbers, dates and amounts automatically 
+ - Household budget: Track income and expenses locally 
+ - Contract monitoring: Get alerts for expiring contracts and price increases 
+ - Dashboard: See finances and upcoming deadlines at a glance 
+ - Encrypted storage: Encrypted SQLite database with post-quantum-secure cryptography 
+ - Backup & restore: Encrypted backups under your control 
+ - Privacy first: No cloud, no account, no tracking
