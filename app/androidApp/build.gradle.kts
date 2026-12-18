@@ -7,7 +7,7 @@ plugins {
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_11
+        jvmTarget = JvmTarget.valueOf("JVM_" + libs.versions.app.java.get())
     }
 }
 dependencies {
@@ -22,17 +22,17 @@ dependencies {
 android {
     namespace = "de.dojodev.local_vault"
     compileSdk {
-        version = release(libs.versions.android.compileSdk.get().toInt()) {
-            minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+        version = release(libs.versions.app.android.sdk.compile.get().toInt()) {
+            minorApiLevel = libs.versions.app.android.sdk.minor.get().toInt()
         }
     }
 
     defaultConfig {
         applicationId = "de.dojodev.local_vault"
-        minSdk = libs.versions.android.minSdk.get().toInt()
-        targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        minSdk = libs.versions.app.android.sdk.min.get().toInt()
+        targetSdk = libs.versions.app.android.sdk.target.get().toInt()
+        versionCode = libs.versions.app.version.number.get().toInt()
+        versionName = libs.versions.app.version.name.get()
     }
     packaging {
         resources {
@@ -49,8 +49,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.valueOf("VERSION_" + libs.versions.app.java.get())
+        targetCompatibility = JavaVersion.valueOf("VERSION_" + libs.versions.app.java.get())
     }
     buildFeatures {
         compose = true

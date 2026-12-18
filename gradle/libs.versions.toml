@@ -1,9 +1,23 @@
 [versions]
+# version-data of app
+#noinspection UnusedVersionCatalogEntry
+app-android-sdk-compile = "37"
+#noinspection UnusedVersionCatalogEntry
+app-android-sdk-minor = "1"
+#noinspection UnusedVersionCatalogEntry
+app-android-sdk-min = "26"
+#noinspection UnusedVersionCatalogEntry
+app-android-sdk-target = "37"
+#noinspection UnusedVersionCatalogEntry
+app-java = "11"
+#noinspection UnusedVersionCatalogEntry
+app-version-name = "1.0.0"
+#noinspection UnusedVersionCatalogEntry
+app-version-number = "1"
+
+
+# plugins
 agp = "9.5.3"
-android-compileSdk = "37"
-android-compileSdkMinor = "1"
-android-minSdk = "26"
-android-targetSdk = "37"
 androidx-activity = "1.13.0"
 androidx-lifecycle = "2.11.1"
 androidx-testRunner = "1.7.0"
