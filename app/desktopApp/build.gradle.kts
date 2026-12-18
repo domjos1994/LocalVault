@@ -22,6 +22,11 @@ kotlin {
     }
 }
 
+java {
+    sourceCompatibility = JavaVersion.valueOf("VERSION_" + libs.versions.app.java.get())
+    targetCompatibility = JavaVersion.valueOf("VERSION_" + libs.versions.app.java.get())
+}
+
 compose.desktop {
     application {
         mainClass = "de.dojodev.local_vault.MainKt"
