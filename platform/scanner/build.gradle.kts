@@ -45,8 +45,6 @@ kotlin {
             dependencies {
                 // add projects
                 implementation(project(":core:common"))
-
-                implementation(libs.kotlin.stdlib)
             }
         }
 

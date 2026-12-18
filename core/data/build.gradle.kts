@@ -46,8 +46,6 @@ kotlin {
                 // add projects
                 implementation(project(":core:common"))
                 implementation(project(":core:crypto"))
-
-                implementation(libs.kotlin.stdlib)
             }
         }
 

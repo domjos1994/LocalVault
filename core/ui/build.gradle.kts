@@ -48,7 +48,6 @@ kotlin {
                 // add projects
                 implementation(project(":core:common"))
 
-                implementation(libs.kotlin.stdlib)
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.material3)

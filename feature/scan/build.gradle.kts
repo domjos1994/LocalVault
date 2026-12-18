@@ -48,9 +48,7 @@ kotlin {
                 // add projects
                 implementation(project(":core:common"))
                 implementation(project(":core:ui"))
-                implementation(project(":platform:scanner"))
 
-                implementation(libs.kotlin.stdlib)
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.material3)
