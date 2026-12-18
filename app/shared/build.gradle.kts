@@ -51,6 +51,24 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
+                // add projects
+                implementation(project(":core:common"))
+                implementation(project(":core:crypto"))
+                implementation(project(":core:data"))
+                implementation(project(":core:ui"))
+                implementation(project(":feature:archive"))
+                implementation(project(":feature:backup"))
+                implementation(project(":feature:budget"))
+                implementation(project(":feature:contracts"))
+                implementation(project(":feature:dashboard"))
+                implementation(project(":feature:extraction"))
+                implementation(project(":feature:onboarding"))
+                implementation(project(":feature:scan"))
+                implementation(project(":feature:search"))
+                implementation(project(":feature:settings"))
+                implementation(project(":platform:ocr"))
+                implementation(project(":platform:scanner"))
+
                 implementation(libs.kotlin.stdlib)
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)

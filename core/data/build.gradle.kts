@@ -8,15 +8,8 @@ plugins {
 
 kotlin {
 
-    listOf(
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach { iosTarget ->
-        iosTarget.binaries.framework {
-            baseName = "Shared"
-            isStatic = true
-        }
-    }
+    iosArm64()
+    iosSimulatorArm64()
 
     jvm()
 
@@ -50,6 +43,10 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
+                // add projects
+                implementation(project(":core:common"))
+                implementation(project(":core:crypto"))
+
                 implementation(libs.kotlin.stdlib)
             }
         }
