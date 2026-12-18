@@ -69,6 +69,10 @@ kotlin {
                 implementation(project(":platform:ocr"))
                 implementation(project(":platform:scanner"))
 
+                // koin
+                implementation(libs.koin.core)
+                implementation(libs.koin.compose)
+
                 implementation(libs.compose.runtime)
                 implementation(libs.compose.foundation)
                 implementation(libs.compose.material3)

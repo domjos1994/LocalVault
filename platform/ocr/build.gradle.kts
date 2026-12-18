@@ -45,6 +45,9 @@ kotlin {
             dependencies {
                 // add projects
                 implementation(project(":core:common"))
+
+                // koin
+                implementation(libs.koin.core)
             }
         }
 
